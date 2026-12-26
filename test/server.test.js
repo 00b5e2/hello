@@ -1,5 +1,6 @@
 const test = require("node:test");
 const assert = require("node:assert");
+process.env.B5E2_GIT_COMMIT_SHA = "a".repeat(40);
 const { server } = require("../server.js");
 
 test("answers / and /healthz", async () => {
@@ -10,6 +11,6 @@ test("answers / and /healthz", async () => {
   assert.match(await home.text(), /hello/);
   const health = await fetch(base + "/healthz");
   assert.equal(health.status, 200);
-  assert.equal((await health.json()).ok, true);
+  assert.deepEqual(await health.json(), { ok: true, commit: "a".repeat(40) });
   server.close();
 });

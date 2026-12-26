@@ -1,6 +1,6 @@
 # hello
 
-A tiny site to try 00b5e2: a Node server with no dependencies. It answers `/` with a small page and `/healthz` with `{"ok":true}`, on the port in `PORT`.
+A tiny site to try 00b5e2: a Node server with no dependencies. It answers `/` with a small page and `/healthz` with `{"ok":true,"commit":"<sha>"}`, the commit that runs (00b5e2 gives it in `B5E2_GIT_COMMIT_SHA`), on the port in `PORT`.
 
 Live at **https://hello.00b5e2.app**.
 
