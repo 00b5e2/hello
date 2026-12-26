@@ -2,7 +2,7 @@
 const http = require("node:http");
 
 const port = Number(process.env.PORT) || 3000;
-const commit = process.env.SOURCE_COMMIT || process.env.COMMIT || "unknown";
+const commit = process.env.B5E2_GIT_COMMIT_SHA || "unknown";
 
 function page() {
   return `<!doctype html>
