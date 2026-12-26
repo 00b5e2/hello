@@ -10,6 +10,7 @@ test("answers / and /healthz", async () => {
   assert.match(await home.text(), /hello/);
   const health = await fetch(base + "/healthz");
   assert.equal(health.status, 200);
+  assert.equal(health.headers.get("cache-control"), "no-store");
   assert.equal((await health.json()).ok, true);
   server.close();
 });
